@@ -403,8 +403,44 @@ abstract class AppLocalizations {
   /// No description provided for @scan_cameraRetry.
   ///
   /// In uk, this message translates to:
-  /// **'Перезапустити камеру'**
+  /// **'Спробувати ще раз'**
   String get scan_cameraRetry;
+
+  /// No description provided for @scan_noAccessTitle.
+  ///
+  /// In uk, this message translates to:
+  /// **'Немає доступу до камери'**
+  String get scan_noAccessTitle;
+
+  /// No description provided for @scan_noAccessIos.
+  ///
+  /// In uk, this message translates to:
+  /// **'Щоб сканувати штрих-коди, дозвольте TrackBox24 користуватися камерою: Параметри → TrackBox24 → Камера.'**
+  String get scan_noAccessIos;
+
+  /// No description provided for @scan_noAccessAndroid.
+  ///
+  /// In uk, this message translates to:
+  /// **'Щоб сканувати штрих-коди, дозвольте TrackBox24 користуватися камерою: Налаштування → Застосунки → TrackBox24 → Дозволи → Камера.'**
+  String get scan_noAccessAndroid;
+
+  /// No description provided for @scan_openSettings.
+  ///
+  /// In uk, this message translates to:
+  /// **'Відкрити налаштування'**
+  String get scan_openSettings;
+
+  /// No description provided for @scan_cameraFailedTitle.
+  ///
+  /// In uk, this message translates to:
+  /// **'Камера не запустилася'**
+  String get scan_cameraFailedTitle;
+
+  /// No description provided for @scan_cameraFailed.
+  ///
+  /// In uk, this message translates to:
+  /// **'Можливо, камеру зараз використовує інший застосунок. Закрийте його й спробуйте ще раз.'**
+  String get scan_cameraFailed;
 
   /// No description provided for @scan_manual.
   ///
@@ -637,7 +673,7 @@ abstract class AppLocalizations {
   /// No description provided for @nav_scan.
   ///
   /// In uk, this message translates to:
-  /// **'Сканувати'**
+  /// **'Скан'**
   String get nav_scan;
 
   /// No description provided for @common_edit.

@@ -48,7 +48,7 @@ void main() {
     await tester.tap(find.text('Увійти'));
     await settle(tester, 4);
 
-    await tester.tap(find.widgetWithText(NavigationDestination, 'Сканувати'));
+    await tester.tap(find.widgetWithText(NavigationDestination, 'Скан'));
     await settle(tester, 2);
     await tester.tap(find.text('Ввести код'));
     await settle(tester);

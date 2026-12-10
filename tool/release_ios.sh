@@ -9,7 +9,12 @@
 # Signing and upload both go through the App Store Connect API key (Admin role: only Admin may use the cloud
 # distribution certificate), so no Apple ID has to be signed in to Xcode. The key file is
 # ~/.appstoreconnect/private_keys/AuthKey_<ASC_KEY_ID>.p8.
+#
+# --no-upload stops after the checked ipa (build/ios/ipa/trackbox24_mob.ipa): built for release, not sent.
 set -euo pipefail
+
+upload=1
+[[ "${1:-}" == --no-upload ]] && upload=0
 
 cd "$(dirname "$0")/.."
 
@@ -58,6 +63,11 @@ unzip -q -o build/ios/ipa/trackbox24_mob.ipa -d "$check"
 if ! grep -qa "$API_BASE_URL" "$check/Payload/Runner.app/Frameworks/App.framework/App"; then
   echo "✗ $API_BASE_URL is not in the build: it is not a prod one" >&2
   exit 1
+fi
+
+if (( !upload )); then
+  echo "✓ build/ios/ipa/trackbox24_mob.ipa — not uploaded (--no-upload)"
+  exit 0
 fi
 
 xcrun altool --upload-app --type ios -f build/ios/ipa/trackbox24_mob.ipa \

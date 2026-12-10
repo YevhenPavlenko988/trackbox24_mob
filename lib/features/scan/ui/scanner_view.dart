@@ -1,9 +1,11 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:trackbox24_mob/core/l10n/generated/app_localizations.dart';
 import 'package:trackbox24_mob/core/util/scan_code.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 /// Camera preview that reports normalized codes, at most once per [debounce] per code.
 class ScannerView extends StatefulWidget {
@@ -188,6 +190,8 @@ class _ScannerViewState extends State<ScannerView> with WidgetsBindingObserver {
   }
 }
 
+/// What the scanner shows instead of the picture: no permission — where to grant it (iOS opens the app's settings
+/// directly; Android has no public link, so the path is spelled out); anything else — a plain retry.
 class _CameraError extends StatelessWidget {
   const _CameraError(this.error, {required this.onRetry});
 
@@ -196,24 +200,55 @@ class _CameraError extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final denied = error.errorCode == MobileScannerErrorCode.permissionDenied;
+    final ios = defaultTargetPlatform == TargetPlatform.iOS;
     return ColoredBox(
       color: Colors.black,
       child: Center(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
+              Icon(
+                denied
+                    ? Icons.no_photography_outlined
+                    : Icons.videocam_off_outlined,
+                color: Colors.white70,
+                size: 40,
+              ),
+              const SizedBox(height: 12),
               Text(
-                error.errorDetails?.message ?? error.errorCode.name,
+                denied ? l.scan_noAccessTitle : l.scan_cameraFailedTitle,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 17,
+                  fontWeight: FontWeight.w600,
+                ),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 8),
+              Text(
+                denied
+                    ? (ios ? l.scan_noAccessIos : l.scan_noAccessAndroid)
+                    : l.scan_cameraFailed,
                 style: const TextStyle(color: Colors.white70),
                 textAlign: TextAlign.center,
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 16),
+              if (denied && ios) ...[
+                FilledButton.icon(
+                  onPressed: () => launchUrl(Uri.parse('app-settings:')),
+                  icon: const Icon(Icons.settings_outlined),
+                  label: Text(l.scan_openSettings),
+                ),
+                const SizedBox(height: 8),
+              ],
               FilledButton.tonalIcon(
                 onPressed: onRetry,
                 icon: const Icon(Icons.refresh),
-                label: Text(AppLocalizations.of(context).scan_cameraRetry),
+                label: Text(l.scan_cameraRetry),
               ),
             ],
           ),
