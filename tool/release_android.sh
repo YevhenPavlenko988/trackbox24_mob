@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Builds the signed Android release APK (prod: https://api.trackbox24.com) into build/trackbox24-<version>.apk,
-# to hand out as a file. Like release_ios.sh, the --dart-define pair is what makes it a prod build.
+# to hand out as a file, and the bundle Google Play takes, build/trackbox24-<version>.aab
+# (uploaded by hand). Like release_ios.sh, the --dart-define pair is what makes it a prod build.
 #
 # The upload key never enters the repo: the keystore lies outside it (ANDROID_KEYSTORE, by default
 # ~/.android-keys/trackbox24.jks) and its passwords are in the macOS Keychain:
@@ -61,3 +62,14 @@ fi
 out="build/trackbox24-${version%%+*}.apk"
 cp "$apk" "$out"
 echo "✓ $out ($(du -h "$out" | cut -f1)), signed by: $("$apksigner" verify --print-certs "$out" | sed -n 's/.*certificate DN: //p' | head -1)"
+
+flutter build appbundle --release \
+  --dart-define=FLAVOR=prod \
+  --dart-define="API_BASE_URL=$API_BASE_URL"
+aab="build/trackbox24-${version%%+*}.aab"
+cp build/app/outputs/bundle/release/app-release.aab "$aab"
+if jarsigner -verify -verbose -certs "$aab" 2>/dev/null | grep -q "CN=Android Debug"; then
+  echo "✗ the bundle is signed with the debug key" >&2
+  exit 1
+fi
+echo "✓ $aab ($(du -h "$aab" | cut -f1)) — for Google Play"

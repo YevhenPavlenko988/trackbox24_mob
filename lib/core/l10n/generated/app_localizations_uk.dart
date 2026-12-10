@@ -164,7 +164,28 @@ class AppLocalizationsUk extends AppLocalizations {
   String get scan_title => 'Сканування';
 
   @override
-  String get scan_cameraRetry => 'Перезапустити камеру';
+  String get scan_cameraRetry => 'Спробувати ще раз';
+
+  @override
+  String get scan_noAccessTitle => 'Немає доступу до камери';
+
+  @override
+  String get scan_noAccessIos =>
+      'Щоб сканувати штрих-коди, дозвольте TrackBox24 користуватися камерою: Параметри → TrackBox24 → Камера.';
+
+  @override
+  String get scan_noAccessAndroid =>
+      'Щоб сканувати штрих-коди, дозвольте TrackBox24 користуватися камерою: Налаштування → Застосунки → TrackBox24 → Дозволи → Камера.';
+
+  @override
+  String get scan_openSettings => 'Відкрити налаштування';
+
+  @override
+  String get scan_cameraFailedTitle => 'Камера не запустилася';
+
+  @override
+  String get scan_cameraFailed =>
+      'Можливо, камеру зараз використовує інший застосунок. Закрийте його й спробуйте ще раз.';
 
   @override
   String get scan_manual => 'Ввести код';
@@ -288,7 +309,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get parcelStatus_CANCELLED => 'Скасовано';
 
   @override
-  String get nav_scan => 'Сканувати';
+  String get nav_scan => 'Скан';
 
   @override
   String get common_edit => 'Редагувати';

@@ -70,7 +70,7 @@ void main() {
 
   /// Opens the parcel by its code and the system gallery from its photos; a person picks the photo there.
   Future<void> openGallery(WidgetTester tester, String step) async {
-    await tester.tap(find.widgetWithText(NavigationDestination, 'Сканувати'));
+    await tester.tap(find.widgetWithText(NavigationDestination, 'Скан'));
     await settle(tester, 2);
     await tester.tap(find.text('Ввести код'));
     await settle(tester);
